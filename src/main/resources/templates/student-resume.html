@@ -1,0 +1,114 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Resume | CareerConnect</title>
+
+    <link rel="stylesheet" th:href="@{/css/student-resume.css}">
+</head>
+<body>
+
+<div class="resume-container">
+
+    <div class="page-header">
+        <h1>My Resume</h1>
+        <a th:href="@{/dashboard}" class="back-button">
+            Back to Dashboard
+        </a>
+    </div>
+
+    <div class="resume-card">
+
+        <h2>Upload / Replace Resume</h2>
+
+        <p>
+            Upload your latest resume in PDF format.
+            Uploading a new resume will replace your existing resume.
+            Maximum file size: 5 MB.
+        </p>
+
+        <form th:action="@{/student/resume/upload}"
+              method="post"
+              enctype="multipart/form-data">
+
+            <div class="form-group">
+                <label for="resumeFile">Select Resume (PDF)</label>
+
+                <input type="file"
+                       id="resumeFile"
+                       name="resumeFile"
+                       accept=".pdf,application/pdf"
+                       required>
+            </div>
+
+            <button type="submit" class="submit-button">
+                Upload Resume
+            </button>
+
+        </form>
+
+    </div>
+
+    <div class="success-message"
+         th:if="${successMessage}"
+         th:text="${successMessage}">
+    </div>
+
+    <div class="error-message"
+         th:if="${errorMessage}"
+         th:text="${errorMessage}">
+    </div>
+
+    <div class="resume-card" th:if="${resume != null}">
+        <h2>Uploaded Resume</h2>
+
+        <p>
+            <strong>File Name:</strong>
+            <span th:text="${resume.fileName}"></span>
+        </p>
+
+        <p>
+            <strong>Uploaded At:</strong>
+            <span th:text="${resume.uploadedAt}"></span>
+        </p>
+
+
+        <div class="resume-actions">
+
+            <a th:href="@{/student/resume/view}"
+               target="_blank"
+               class="view-button">
+                View Resume
+            </a>
+
+            <a th:href="@{/student/resume/download}"
+               class="download-button">
+                Download Resume
+            </a>
+
+            <form th:action="@{/student/resume/delete}"
+                  method="post"
+                  onsubmit="return confirm('Are you sure you want to delete your resume?');">
+
+                <button type="submit" class="delete-button">
+                    Delete Resume
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+    <div class="resume-card" th:if="${resume == null}">
+        <h2>No Resume Uploaded</h2>
+        <p>You haven't uploaded your resume yet.</p>
+    </div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,74 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Certification | CareerConnect</title>
+    <link rel="stylesheet" th:href="@{/css/student-certifications.css}">
+</head>
+<body>
+
+<div class="certification-container">
+
+    <div class="page-header">
+        <h1>Edit Certification</h1>
+        <a th:href="@{/student/certifications}" class="back-button">
+            Back to Certifications
+        </a>
+    </div>
+
+    <form th:action="@{/student/certifications/edit/{id}(id=${certification.id})}"
+          th:object="${certification}"
+          method="post"
+          class="certification-form">
+
+        <div class="form-group">
+            <label>Certificate Name</label>
+            <input type="text" th:field="*{certificateName}" required>
+            <p class="error-message"
+               th:if="${#fields.hasErrors('certificateName')}"
+               th:errors="*{certificateName}"></p>
+        </div>
+
+        <div class="form-group">
+            <label>Issuing Organization</label>
+            <input type="text" th:field="*{issuingOrganization}" required>
+            <p class="error-message"
+               th:if="${#fields.hasErrors('issuingOrganization')}"
+               th:errors="*{issuingOrganization}"></p>
+        </div>
+
+        <div class="form-group">
+            <label>Issue Date</label>
+            <input type="date" th:field="*{issueDate}" required>
+            <p class="error-message"
+               th:if="${#fields.hasErrors('issueDate')}"
+               th:errors="*{issueDate}"></p>
+        </div>
+
+        <div class="form-group">
+            <label>Expiration Date</label>
+            <input type="date" th:field="*{expirationDate}">
+        </div>
+
+        <div class="form-group">
+            <label>Credential ID</label>
+            <input type="text" th:field="*{credentialId}">
+        </div>
+
+        <div class="form-group">
+            <label>Credential URL</label>
+            <input type="text" th:field="*{credentialUrl}">
+        </div>
+
+        <button type="submit" class="submit-button">
+            Update Certification
+        </button>
+
+    </form>
+
+</div>
+
+</body>
+</html>

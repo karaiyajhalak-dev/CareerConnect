@@ -1,0 +1,223 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Create Job | CareerConnect</title>
+
+    <link rel="stylesheet" th:href="@{/css/create-job.css}">
+</head>
+<body>
+
+<div class="form-container">
+
+    <div class="form-header">
+        <h1>Create a Job Posting</h1>
+        <p>Enter the details below to create a new job opportunity.</p>
+    </div>
+
+    <form th:action="@{/recruiter/jobs/create}"
+          th:object="${job}"
+          method="post">
+
+        <!-- Basic Information -->
+        <h2 class="section-title">Basic Information</h2>
+
+        <div class="form-group">
+            <label for="jobTitle">Job Title *</label>
+            <input type="text" id="jobTitle"
+                   th:field="*{jobTitle}"
+                   placeholder="e.g. Java Developer">
+            <small class="error" th:errors="*{jobTitle}"></small>
+        </div>
+
+        <div class="form-group">
+            <label for="jobCategory">Job Category *</label>
+            <input type="text" id="jobCategory"
+                   th:field="*{jobCategory}"
+                   placeholder="e.g. Software Development">
+            <small class="error" th:errors="*{jobCategory}"></small>
+        </div>
+
+        <div class="form-group">
+            <label for="jobDescription">Job Description *</label>
+            <textarea id="jobDescription"
+                      th:field="*{jobDescription}"
+                      rows="6"
+                      placeholder="Describe the job responsibilities and requirements..."></textarea>
+            <small class="error" th:errors="*{jobDescription}"></small>
+        </div>
+
+        <div class="form-group">
+            <label for="requiredSkills">Required Skills *</label>
+            <textarea id="requiredSkills"
+                      th:field="*{requiredSkills}"
+                      rows="3"
+                      placeholder="e.g. Java, Spring Boot, MySQL, REST APIs"></textarea>
+            <small class="help-text">Separate skills using commas.</small>
+            <small class="error" th:errors="*{requiredSkills}"></small>
+        </div>
+
+        <div class="form-row">
+
+            <div class="form-group">
+                <label for="jobType">Job Type *</label>
+                <select id="jobType" th:field="*{jobType}">
+                    <option value="">Select job type</option>
+                    <option th:each="type : ${T(org.example.entity.JobType).values()}"
+                            th:value="${type}"
+                            th:text="${#strings.replace(type.name(), '_', ' ')}">
+                    </option>
+                </select>
+                <small class="error" th:errors="*{jobType}"></small>
+            </div>
+
+            <div class="form-group">
+                <label for="workMode">Work Mode *</label>
+                <select id="workMode" th:field="*{workMode}">
+                    <option value="">Select work mode</option>
+                    <option th:each="mode : ${T(org.example.entity.WorkMode).values()}"
+                            th:value="${mode}"
+                            th:text="${#strings.replace(mode.name(), '_', ' ')}">
+                    </option>
+                </select>
+                <small class="error" th:errors="*{workMode}"></small>
+            </div>
+
+        </div>
+
+        <!-- Eligibility and Work Details -->
+        <h2 class="section-title">Eligibility and Work Details</h2>
+
+        <div class="form-group">
+            <label for="location">Job Location *</label>
+            <input type="text" id="location"
+                   th:field="*{location}"
+                   placeholder="e.g. Bhopal, Madhya Pradesh">
+            <small class="error" th:errors="*{location}"></small>
+        </div>
+
+        <div class="form-group">
+            <label for="experienceRequired">Experience Required *</label>
+            <select id="experienceRequired"
+                    th:field="*{experienceRequired}">
+                <option value="">Select experience</option>
+                <option value="Fresher">Fresher</option>
+                <option value="0-1 years">0-1 years</option>
+                <option value="0-2 years">0-2 years</option>
+                <option value="1-3 years">1-3 years</option>
+                <option value="2-5 years">2-5 years</option>
+                <option value="5+ years">5+ years</option>
+            </select>
+            <small class="error" th:errors="*{experienceRequired}"></small>
+        </div>
+
+        <div class="form-group">
+            <label for="minimumQualification">Minimum Qualification *</label>
+            <input type="text" id="minimumQualification"
+                   th:field="*{minimumQualification}"
+                   placeholder="e.g. B.Tech / B.E. / BCA">
+            <small class="error" th:errors="*{minimumQualification}"></small>
+        </div>
+
+        <div class="form-group">
+            <label for="eligibleBranches">Eligible Branches</label>
+            <textarea id="eligibleBranches"
+                      th:field="*{eligibleBranches}"
+                      rows="3"
+                      placeholder="e.g. Computer Science, IT, Electronics"></textarea>
+            <small class="help-text">Leave blank if all branches are eligible.</small>
+        </div>
+
+        <div class="form-row">
+
+            <div class="form-group">
+                <label for="minimumCgpa">Minimum CGPA</label>
+                <input type="number" id="minimumCgpa"
+                       th:field="*{minimumCgpa}"
+                       min="0" max="10" step="0.01"
+                       placeholder="e.g. 6.0">
+                <small class="error" th:errors="*{minimumCgpa}"></small>
+            </div>
+
+            <div class="form-group">
+                <label for="backlogsAllowed">Are Backlogs Allowed? *</label>
+                <select id="backlogsAllowed"
+                        th:field="*{backlogsAllowed}">
+                    <option value="">Select an option</option>
+                    <option value="true">Yes</option>
+                    <option value="false">No</option>
+                </select>
+                <small class="error" th:errors="*{backlogsAllowed}"></small>
+            </div>
+
+        </div>
+
+        <!-- Salary and Openings -->
+        <h2 class="section-title">Salary and Openings</h2>
+
+        <div class="form-row">
+
+            <div class="form-group">
+                <label for="minimumSalary">Minimum Annual Salary (₹)</label>
+                <input type="number" id="minimumSalary"
+                       th:field="*{minimumSalary}"
+                       min="0" step="0.01"
+                       placeholder="e.g. 300000">
+                <small class="error" th:errors="*{minimumSalary}"></small>
+            </div>
+
+            <div class="form-group">
+                <label for="maximumSalary">Maximum Annual Salary (₹)</label>
+                <input type="number" id="maximumSalary"
+                       th:field="*{maximumSalary}"
+                       min="0" step="0.01"
+                       placeholder="e.g. 600000">
+                <small class="error" th:errors="*{maximumSalary}"></small>
+            </div>
+
+        </div>
+
+        <div class="form-row">
+
+            <div class="form-group">
+                <label for="numberOfOpenings">Number of Openings *</label>
+                <input type="number" id="numberOfOpenings"
+                       th:field="*{numberOfOpenings}"
+                       min="1" placeholder="e.g. 5">
+                <small class="error" th:errors="*{numberOfOpenings}"></small>
+            </div>
+
+            <div class="form-group">
+                <label for="applicationDeadline">Application Deadline *</label>
+                <input type="date" id="applicationDeadline"
+                       th:field="*{applicationDeadline}">
+                <small class="error" th:errors="*{applicationDeadline}"></small>
+            </div>
+
+        </div>
+
+        <!-- Actions -->
+        <div class="button-group">
+            <button type="submit" class="submit-button">
+                Save Job as Draft
+            </button>
+
+            <a th:href="@{/recruiter/jobs}" class="cancel-button">
+                Cancel
+            </a>
+        </div>
+
+        <p class="form-note">
+            Your job will initially be saved as a draft.
+            You can publish it from the Manage Jobs page.
+        </p>
+
+    </form>
+
+</div>
+
+</body>
+</html>

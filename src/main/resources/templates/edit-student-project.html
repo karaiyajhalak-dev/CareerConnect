@@ -1,0 +1,103 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Edit Project | CareerConnect</title>
+
+    <link rel="stylesheet" th:href="@{/css/student-projects.css}">
+</head>
+<body>
+
+<div class="projects-container">
+
+    <header class="page-header">
+        <div>
+            <h1>Edit Project</h1>
+            <p>Update your project information.</p>
+        </div>
+
+        <a th:href="@{/student/projects}" class="back-button">
+            Back to Projects
+        </a>
+    </header>
+
+    <section class="project-form-section">
+
+        <h2>Update Project Details</h2>
+
+        <form th:action="@{/student/projects/edit/{id}(id=${project.id})}"
+              th:object="${project}"
+              method="post">
+
+            <div class="form-group">
+                <label>Project Title *</label>
+
+                <input type="text"
+                       th:field="*{projectTitle}"
+                       placeholder="Enter project title">
+
+                <small class="error"
+                       th:errors="*{projectTitle}"></small>
+            </div>
+
+            <div class="form-group">
+                <label>Project Description *</label>
+
+                <textarea th:field="*{projectDescription}"
+                          rows="5"
+                          placeholder="Describe your project"></textarea>
+
+                <small class="error"
+                       th:errors="*{projectDescription}"></small>
+            </div>
+
+            <div class="form-group">
+                <label>Technologies Used *</label>
+
+                <input type="text"
+                       th:field="*{technologiesUsed}"
+                       placeholder="Example: Java, Spring Boot, MySQL">
+
+                <small class="error"
+                       th:errors="*{technologiesUsed}"></small>
+            </div>
+
+            <div class="form-group">
+                <label>GitHub Repository URL</label>
+
+                <input type="text"
+                       th:field="*{githubUrl}"
+                       placeholder="Enter GitHub repository URL">
+            </div>
+
+            <div class="form-group">
+                <label>Live Demo URL</label>
+
+                <input type="text"
+                       th:field="*{liveDemoUrl}"
+                       placeholder="Enter live demo URL">
+            </div>
+
+            <div class="form-group">
+                <label>Project Duration</label>
+
+                <input type="text"
+                       th:field="*{projectDuration}"
+                       placeholder="Example: 3 months">
+            </div>
+
+            <button type="submit" class="submit-button">
+                Update Project
+            </button>
+
+        </form>
+
+    </section>
+
+</div>
+
+</body>
+</html>

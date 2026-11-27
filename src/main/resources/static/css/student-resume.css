@@ -1,0 +1,276 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #f5f7fb;
+    color: #1e293b;
+    min-height: 100vh;
+}
+
+.resume-container {
+    max-width: 900px;
+    margin: 50px auto;
+    padding: 0 25px;
+}
+
+/* Page Header */
+
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 35px;
+}
+
+.page-header h1 {
+    font-size: 30px;
+    font-weight: 700;
+    color: #172554;
+    letter-spacing: -0.5px;
+}
+
+.back-button {
+    text-decoration: none;
+    background: #ffffff;
+    color: #334155;
+    padding: 11px 18px;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    transition: 0.2s ease;
+}
+
+.back-button:hover {
+    background: #eff6ff;
+    border-color: #bfdbfe;
+    color: #2563eb;
+}
+
+/* Resume Cards */
+
+.resume-card {
+    background: #ffffff;
+    padding: 30px;
+    margin-bottom: 25px;
+    border: 1px solid #e8edf5;
+    border-radius: 14px;
+    box-shadow: 0 4px 15px rgba(15, 23, 42, 0.04);
+}
+
+.resume-card h2 {
+    font-size: 21px;
+    color: #172554;
+    margin-bottom: 10px;
+    font-weight: 650;
+}
+
+.resume-card > p {
+    color: #64748b;
+    font-size: 14px;
+    line-height: 1.7;
+    margin-bottom: 18px;
+}
+
+/* Form */
+
+.form-group {
+    margin: 25px 0;
+}
+
+.form-group label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    color: #334155;
+    margin-bottom: 12px;
+}
+
+.form-group input[type="file"] {
+    width: 100%;
+    padding: 16px;
+    border: 1.5px dashed #b8c7dc;
+    border-radius: 10px;
+    background: #f8fafc;
+    color: #475569;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.form-group input[type="file"]:hover {
+    border-color: #3b82f6;
+    background: #eff6ff;
+}
+
+.form-group input[type="file"]::file-selector-button {
+    background: #e0ecff;
+    color: #1d4ed8;
+    border: none;
+    padding: 9px 15px;
+    border-radius: 6px;
+    margin-right: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+/* Upload Button */
+
+.submit-button {
+    background: #2563eb;
+    color: #ffffff;
+    border: none;
+    padding: 13px 25px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.submit-button:hover {
+    background: #1d4ed8;
+    transform: translateY(-1px);
+    box-shadow: 0 5px 12px rgba(37, 99, 235, 0.18);
+}
+
+/* Uploaded Resume Details */
+
+.resume-card strong {
+    color: #334155;
+    font-size: 14px;
+}
+
+.resume-card span {
+    color: #475569;
+    font-size: 14px;
+}
+
+/* Success and Error Messages */
+
+.success-message,
+.error-message {
+    padding: 14px 18px;
+    border-radius: 8px;
+    margin-bottom: 22px;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.success-message {
+    background: #ecfdf5;
+    color: #047857;
+    border: 1px solid #a7f3d0;
+}
+
+.error-message {
+    background: #fef2f2;
+    color: #b91c1c;
+    border: 1px solid #fecaca;
+}
+
+/* Responsive Design */
+
+@media (max-width: 600px) {
+
+    .resume-container {
+        margin: 25px auto;
+        padding: 0 15px;
+    }
+
+    .page-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 18px;
+    }
+
+    .page-header h1 {
+        font-size: 25px;
+    }
+
+    .resume-card {
+        padding: 22px 18px;
+    }
+
+    .submit-button {
+        width: 100%;
+    }
+}
+.resume-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 22px;
+    flex-wrap: wrap;
+}
+
+.view-button,
+.download-button {
+    display: inline-block;
+    text-decoration: none;
+    padding: 11px 20px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    transition: background 0.2s ease;
+}
+
+.view-button {
+    background: #34495e;
+    color: white;
+}
+
+.view-button:hover {
+    background: #2c3e50;
+}
+
+.download-button {
+    background: #2563eb;
+    color: white;
+}
+
+.download-button:hover {
+    background: #1d4ed8;
+}
+
+@media (max-width: 600px) {
+    .resume-actions {
+        flex-direction: column;
+    }
+
+    .view-button,
+    .download-button {
+        text-align: center;
+    }
+}
+
+.delete-button {
+    background: #dc2626;
+    color: white;
+    border: none;
+    padding: 11px 20px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.delete-button:hover {
+    background: #b91c1c;
+}
+
+@media (max-width: 600px) {
+    .resume-actions form {
+        width: 100%;
+    }
+
+    .delete-button {
+        width: 100%;
+    }
+}
+
+

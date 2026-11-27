@@ -1,0 +1,54 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Join Company | CareerConnect</title>
+
+    <link rel="stylesheet" th:href="@{/css/join-company.css}">
+</head>
+<body>
+
+<div class="container">
+
+    <div class="join-card">
+
+        <h1>Join an Existing Company</h1>
+
+        <p class="subtitle">
+            Enter the invitation code shared by your company recruiter.
+        </p>
+
+        <div th:if="${error}" class="message error-message"
+             th:text="${error}"></div>
+
+        <form th:action="@{/recruiter/company/join}"
+              method="post">
+
+            <div class="form-group">
+                <label for="invitationCode">Company Invitation Code</label>
+
+                <input type="text"
+                       id="invitationCode"
+                       name="invitationCode"
+                       placeholder="Enter 8-character code"
+                       maxlength="20"
+                       required>
+            </div>
+
+            <button type="submit">Join Company</button>
+
+        </form>
+
+        <p class="back-link">
+            <a th:href="@{/recruiter/company}">Back to Company Profile</a>
+        </p>
+
+    </div>
+
+</div>
+
+</body>
+</html>

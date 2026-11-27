@@ -1,0 +1,73 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Edit Skill | CareerConnect</title>
+
+    <link rel="stylesheet" th:href="@{/css/student-skills.css}">
+</head>
+<body>
+
+<div class="skills-container">
+
+    <div class="skills-header">
+        <h1>Edit Technical Skill</h1>
+        <p>Update your skill name or proficiency level.</p>
+    </div>
+
+    <div class="skill-form">
+
+        <form th:action="@{/student/skills/edit/{id}(id=${skill.id})}"
+              th:object="${skill}"
+              method="post">
+
+            <div class="form-group">
+                <label for="skillName">Skill Name</label>
+
+                <input type="text"
+                       id="skillName"
+                       th:field="*{skillName}"
+                       placeholder="Example: Java, Spring Boot">
+
+                <small class="error"
+                       th:if="${#fields.hasErrors('skillName')}"
+                       th:errors="*{skillName}">
+                </small>
+            </div>
+
+            <div class="form-group">
+                <label for="proficiencyLevel">Proficiency Level</label>
+
+                <select id="proficiencyLevel"
+                        th:field="*{proficiencyLevel}">
+
+                    <option value="">Select proficiency</option>
+                    <option value="BEGINNER">Beginner</option>
+                    <option value="INTERMEDIATE">Intermediate</option>
+                    <option value="ADVANCED">Advanced</option>
+
+                </select>
+
+                <small class="error"
+                       th:if="${#fields.hasErrors('proficiencyLevel')}"
+                       th:errors="*{proficiencyLevel}">
+                </small>
+            </div>
+
+            <button type="submit">Update Skill</button>
+
+            <a th:href="@{/student/skills}" class="back-link">
+                Cancel
+            </a>
+
+        </form>
+
+    </div>
+
+</div>
+
+</body>
+</html>

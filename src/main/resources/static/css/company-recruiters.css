@@ -1,0 +1,153 @@
+```css
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f6f9;
+    color: #34495e;
+    min-height: 100vh;
+    padding: 40px 20px;
+}
+
+.container {
+    max-width: 850px;
+    margin: 0 auto;
+}
+
+.page-header {
+    margin-bottom: 25px;
+}
+
+.page-header h1 {
+    font-size: 28px;
+    margin-bottom: 8px;
+    color: #34495e;
+}
+
+.page-header p {
+    color: #777777;
+    font-size: 14px;
+}
+
+.recruiter-summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #ffffff;
+    padding: 20px 24px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+}
+
+.recruiter-summary h3 {
+    font-size: 16px;
+}
+
+.recruiter-summary span {
+    font-size: 24px;
+    font-weight: bold;
+    color: #2563eb;
+}
+
+.recruiter-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.recruiter-card {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    background-color: #ffffff;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+}
+
+.recruiter-avatar {
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #e8efff;
+    color: #2563eb;
+    border-radius: 50%;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.recruiter-details {
+    flex: 1;
+    min-width: 0;
+}
+
+.recruiter-details h3 {
+    font-size: 16px;
+    margin-bottom: 6px;
+    color: #34495e;
+}
+
+.recruiter-details p {
+    font-size: 14px;
+    color: #777777;
+    overflow-wrap: anywhere;
+}
+
+.recruiter-role {
+    background-color: #eff6ff;
+    color: #2563eb;
+    padding: 7px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.empty-message {
+    background-color: #ffffff;
+    padding: 35px;
+    text-align: center;
+    border-radius: 8px;
+    color: #777777;
+}
+
+.page-actions {
+    margin-top: 25px;
+}
+
+.back-button {
+    display: inline-block;
+    padding: 11px 18px;
+    background-color: #2563eb;
+    color: #ffffff;
+    text-decoration: none;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.back-button:hover {
+    background-color: #1d4ed8;
+}
+
+@media (max-width: 600px) {
+    body {
+        padding: 25px 12px;
+    }
+
+    .recruiter-card {
+        flex-wrap: wrap;
+    }
+
+    .recruiter-role {
+        margin-left: 66px;
+    }
+}
+```

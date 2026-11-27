@@ -1,0 +1,76 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Recruiter Dashboard | CareerConnect</title>
+
+    <link rel="stylesheet" th:href="@{/css/recruiter-dashboard.css}">
+</head>
+
+<body>
+
+<nav class="navbar">
+    <h2>CareerConnect</h2>
+
+    <form th:action="@{/logout}" method="post">
+        <button type="submit">Logout</button>
+    </form>
+</nav>
+
+<div class="dashboard">
+
+    <div class="welcome-card">
+        <h1>Welcome, <span th:text="${name}">Recruiter</span>!</h1>
+
+        <p>
+            Find talented candidates, manage job opportunities
+            and build your dream team with CareerConnect.
+        </p>
+    </div>
+
+    <h2 class="section-title">Recruitment Dashboard</h2>
+
+    <div class="features">
+
+        <a th:href="@{/recruiter/company}"
+           class="feature-card feature-card-link">
+            <h3>Company Profile</h3>
+            <p>Manage your company information and details.</p>
+        </a>
+
+        <a th:href="@{/recruiter/jobs/create}"
+           class="feature-card feature-card-link">
+            <h3>Post a Job</h3>
+            <p>Create and publish new job opportunities.</p>
+        </a>
+
+        <a th:href="@{/recruiter/jobs}"
+           class="feature-card feature-card-link">
+            <h3>Manage Jobs</h3>
+            <p>View and manage your posted job openings.</p>
+        </a>
+
+        <div class="feature-card">
+            <h3>View Applicants</h3>
+            <p>Explore candidates who applied for your jobs.</p>
+        </div>
+
+        <div class="feature-card">
+            <h3>Shortlisted Candidates</h3>
+            <p>Manage candidates selected for the next stage.</p>
+        </div>
+
+        <div class="feature-card">
+            <h3>AI Candidate Matching</h3>
+            <p>Find suitable candidates based on job requirements.</p>
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,81 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Student Dashboard | CareerConnect</title>
+    <link rel="stylesheet" th:href="@{/css/dashboard.css}">
+</head>
+
+<body>
+
+<nav class="navbar">
+    <h2>CareerConnect</h2>
+    <form th:action="@{/logout}" method="post">
+        <button type="submit">Logout</button>
+    </form>
+</nav>
+
+<div class="dashboard">
+
+    <div class="welcome-card">
+        <h1>Welcome to CareerConnect!</h1>
+        <p>
+            Hello, <span th:text="${name}">Student</span>
+        </p>
+        <p>Build your skills, explore opportunities and achieve your career goals.</p>
+    </div>
+
+    <h2 class="section-title">Your Career Dashboard</h2>
+
+    <div class="features">
+
+        <a th:href="@{/student/profile}" class="feature-card">
+            <h3>My Profile</h3>
+            <p>Manage your personal and academic information.</p>
+        </a>
+
+        <a th:href="@{/student/skills}" class="feature-card">
+            <h3>Technical Skills</h3>
+            <p>Add and manage your technical skills.</p>
+        </a>
+
+        <a th:href="@{/student/projects}" class="feature-card">
+            <div class="feature-icon">📁</div>
+            <h3>My Projects</h3>
+            <p>Add and manage your academic and personal projects.</p>
+        </a>
+
+        <a th:href="@{/student/certifications}" class="feature-card">
+            <h3>My Certifications</h3>
+            <p>Add and manage your professional certifications.</p>
+        </a>
+
+        <a th:href="@{/student/resume}" class="feature-card">
+            <h3>My Resume</h3>
+            <p>Upload, view and manage your resume.</p>
+        </a>
+
+        <div class="feature-card">
+            <h3>Find Jobs</h3>
+            <p>Explore job opportunities matching your skills.</p>
+        </div>
+
+        <div class="feature-card">
+            <h3>My Applications</h3>
+            <p>Track your job applications and their status.</p>
+        </div>
+
+        <div class="feature-card">
+            <h3>Resume Analysis</h3>
+            <p>Analyze your resume and identify improvement areas.</p>
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

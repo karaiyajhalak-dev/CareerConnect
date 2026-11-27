@@ -1,0 +1,177 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Projects | CareerConnect</title>
+
+    <link rel="stylesheet" th:href="@{/css/student-projects.css}">
+</head>
+<body>
+
+<div class="projects-container">
+
+    <header class="page-header">
+        <div>
+            <h1>My Projects</h1>
+            <p>Add and manage your academic and personal projects.</p>
+        </div>
+
+        <a th:href="@{/dashboard}" class="back-button">Back to Dashboard</a>
+    </header>
+
+    <!-- Success Messages -->
+    <div class="success-message" th:if="${param.success}">
+        Project added successfully!
+    </div>
+
+    <div class="success-message" th:if="${param.updated}">
+        Project updated successfully!
+    </div>
+
+    <div class="success-message" th:if="${param.deleted}">
+        Project deleted successfully!
+    </div>
+
+    <!-- Add Project Form -->
+    <section class="project-form-section">
+
+        <h2>Add New Project</h2>
+
+        <form th:action="@{/student/projects}"
+              th:object="${project}"
+              method="post">
+
+            <div class="form-group">
+                <label>Project Title *</label>
+                <input type="text"
+                       th:field="*{projectTitle}"
+                       placeholder="Enter project title">
+
+                <small class="error"
+                       th:errors="*{projectTitle}"></small>
+            </div>
+
+            <div class="form-group">
+                <label>Project Description *</label>
+                <textarea th:field="*{projectDescription}"
+                          rows="5"
+                          placeholder="Describe your project"></textarea>
+
+                <small class="error"
+                       th:errors="*{projectDescription}"></small>
+            </div>
+
+            <div class="form-group">
+                <label>Technologies Used *</label>
+                <input type="text"
+                       th:field="*{technologiesUsed}"
+                       placeholder="Example: Java, Spring Boot, MySQL">
+
+                <small class="error"
+                       th:errors="*{technologiesUsed}"></small>
+            </div>
+
+            <div class="form-group">
+                <label>GitHub Repository URL</label>
+                <input type="text"
+                       th:field="*{githubUrl}"
+                       placeholder="Enter GitHub repository URL">
+            </div>
+
+            <div class="form-group">
+                <label>Live Demo URL</label>
+                <input type="text"
+                       th:field="*{liveDemoUrl}"
+                       placeholder="Enter live demo URL">
+            </div>
+
+            <div class="form-group">
+                <label>Project Duration</label>
+                <input type="text"
+                       th:field="*{projectDuration}"
+                       placeholder="Example: 3 months">
+            </div>
+
+            <button type="submit" class="submit-button">
+                Add Project
+            </button>
+
+        </form>
+
+    </section>
+
+    <!-- Saved Projects -->
+    <section class="saved-projects-section">
+
+        <h2>My Saved Projects</h2>
+
+        <div th:if="${#lists.isEmpty(projects)}" class="empty-message">
+            You haven't added any projects yet.
+        </div>
+
+        <div class="project-card"
+             th:each="item : ${projects}">
+
+            <h3 th:text="${item.projectTitle}"></h3>
+
+            <p class="description"
+               th:text="${item.projectDescription}"></p>
+
+            <p>
+                <strong>Technologies:</strong>
+                <span th:text="${item.technologiesUsed}"></span>
+            </p>
+
+            <p th:if="${item.projectDuration != null
+                       and !#strings.isEmpty(item.projectDuration)}">
+                <strong>Duration:</strong>
+                <span th:text="${item.projectDuration}"></span>
+            </p>
+
+            <p th:if="${item.githubUrl != null
+                       and !#strings.isEmpty(item.githubUrl)}">
+                <strong>GitHub:</strong>
+                <a th:href="${item.githubUrl}"
+                   th:text="${item.githubUrl}"
+                   target="_blank"
+                   rel="noopener noreferrer"></a>
+            </p>
+
+            <p th:if="${item.liveDemoUrl != null
+                       and !#strings.isEmpty(item.liveDemoUrl)}">
+                <strong>Live Demo:</strong>
+                <a th:href="${item.liveDemoUrl}"
+                   th:text="${item.liveDemoUrl}"
+                   target="_blank"
+                   rel="noopener noreferrer"></a>
+            </p>
+
+            <div class="project-actions">
+
+                <a th:href="@{/student/projects/edit/{id}(id=${item.id})}"
+                   class="edit-button">
+                    Edit
+                </a>
+
+                <form th:action="@{/student/projects/delete/{id}(id=${item.id})}"
+                      method="post">
+
+                    <button type="submit" class="delete-button">
+                        Delete
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</div>
+
+</body>
+</html>

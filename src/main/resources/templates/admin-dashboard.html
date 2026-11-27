@@ -1,0 +1,73 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Admin Dashboard | CareerConnect</title>
+
+  <link rel="stylesheet" th:href="@{/css/admin-dashboard.css}">
+</head>
+
+<body>
+
+<nav class="navbar">
+  <h2>CareerConnect</h2>
+
+  <form th:action="@{/logout}" method="post">
+    <button type="submit">Logout</button>
+  </form>
+</nav>
+
+<div class="dashboard">
+
+  <div class="welcome-card">
+    <h1>Welcome, <span th:text="${name}">Admin</span>!</h1>
+
+    <p>
+      Manage CareerConnect, monitor platform activity
+      and maintain a smooth experience for everyone.
+    </p>
+  </div>
+
+  <h2 class="section-title">Administration Panel</h2>
+
+  <div class="features">
+
+    <div class="feature-card">
+      <h3>Manage Students</h3>
+      <p>View and manage registered student accounts.</p>
+    </div>
+
+    <div class="feature-card">
+      <h3>Manage Recruiters</h3>
+      <p>Monitor and manage recruiter accounts.</p>
+    </div>
+
+    <div class="feature-card">
+      <h3>Manage Companies</h3>
+      <p>Review and manage registered companies.</p>
+    </div>
+
+    <div class="feature-card">
+      <h3>Manage Jobs</h3>
+      <p>Monitor job postings across the platform.</p>
+    </div>
+
+    <div class="feature-card">
+      <h3>Platform Statistics</h3>
+      <p>View student, recruiter and job statistics.</p>
+    </div>
+
+    <div class="feature-card">
+      <h3>Reports</h3>
+      <p>Review platform activity and generate reports.</p>
+    </div>
+
+  </div>
+
+</div>
+
+</body>
+</html>

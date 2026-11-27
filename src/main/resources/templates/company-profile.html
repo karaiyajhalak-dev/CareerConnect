@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Company Profile | CareerConnect</title>
+
+    <link rel="stylesheet" th:href="@{/css/company-profile.css}">
+</head>
+<body>
+
+<div class="profile-container">
+
+    <div class="profile-header">
+        <h1>Company Profile</h1>
+        <p>View your registered company information.</p>
+    </div>
+
+    <div th:if="${successMessage}" class="success-message"
+         th:text="${successMessage}">
+    </div>
+
+    <div th:if="${errorMessage}"
+         class="error-message"
+         th:text="${errorMessage}">
+    </div>
+
+    <div class="company-card">
+
+        <div class="company-heading">
+
+            <div class="logo-display"
+                 th:if="${company.companyLogoPath != null and !company.companyLogoPath.isEmpty()}">
+
+                <img th:src="@{/recruiter/company/logo}"
+                     alt="Company Logo">
+            </div>
+
+            <div class="logo-placeholder"
+                 th:unless="${company.companyLogoPath != null and !company.companyLogoPath.isEmpty()}">
+
+                <span>No Company Logo</span>
+            </div>
+
+            <h2 th:text="${company.companyName}">Company Name</h2>
+
+            <span th:if="${company.industry != null and !company.industry.isEmpty()}"
+                  th:text="${company.industry}">
+                Industry
+            </span>
+
+        </div>
+
+        <div class="detail-item invitation-code-section">
+
+            <label>Company Invitation Code</label>
+
+            <p th:text="${company.invitationCode}">
+                ABC12345
+            </p>
+
+            <small>
+                Share this code privately with recruiters you want to invite.
+            </small>
+
+        </div>
+
+        <!-- Company Logo Upload -->
+        <div class="logo-section">
+
+            <h3>Company Logo</h3>
+
+            <form th:action="@{/recruiter/company/logo}"
+                  method="post"
+                  enctype="multipart/form-data">
+
+                <input type="file"
+                       name="logo"
+                       accept=".png,.jpg,.jpeg"
+                       required>
+
+                <button type="submit">
+                    Upload Logo
+                </button>
+
+            </form>
+
+        </div>
+
+        <!-- Company Details -->
+        <div class="company-details">
+
+            <div class="detail-item">
+                <label>Company Name</label>
+                <p th:text="${company.companyName}"></p>
+            </div>
+
+            <div class="detail-item">
+                <label>Industry</label>
+                <p th:text="${company.industry ?: 'Not provided'}"></p>
+            </div>
+
+            <div class="detail-item">
+                <label>Website</label>
+
+                <p th:if="${company.website != null and !company.website.isEmpty()}">
+                    <a th:href="${company.website}"
+                       th:text="${company.website}"
+                       target="_blank"
+                       rel="noopener noreferrer"></a>
+                </p>
+
+                <p th:unless="${company.website != null and !company.website.isEmpty()}">
+                    Not provided
+                </p>
+            </div>
+
+            <div class="detail-item">
+                <label>Location</label>
+                <p th:text="${company.location ?: 'Not provided'}"></p>
+            </div>
+
+            <div class="detail-item">
+                <label>Company Size</label>
+                <p th:text="${company.companySize != null ?
+                    company.companySize + ' employees' : 'Not provided'}"></p>
+            </div>
+
+            <div class="detail-item">
+                <label>Founded Year</label>
+                <p th:text="${company.foundedYear ?: 'Not provided'}"></p>
+            </div>
+
+            <div class="detail-item description">
+                <label>Company Description</label>
+                <p th:text="${company.description ?: 'No description provided'}"></p>
+            </div>
+
+        </div>
+
+        <!-- Company Actions -->
+        <div class="profile-actions">
+
+            <a th:href="@{/recruiter/company/edit}" class="edit-button">
+                Edit Company Profile
+            </a>
+
+            <a th:href="@{/recruiter/company/recruiters}" class="edit-button">
+                View Company Recruiters
+            </a>
+
+            <form th:action="@{/recruiter/company/leave}" method="post"
+                  onsubmit="return confirm('Are you sure you want to leave this company?');">
+
+                <button type="submit" class="leave-company-button">
+                    Leave Company
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+    <a th:href="@{/recruiter/dashboard}" class="back-button">
+        Back to Dashboard
+    </a>
+
+</div>
+
+</body>
+</html>

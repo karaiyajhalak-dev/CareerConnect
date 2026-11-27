@@ -1,0 +1,62 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Company Recruiters | CareerConnect</title>
+
+    <link rel="stylesheet" th:href="@{/css/company-recruiters.css}">
+</head>
+<body>
+
+<div class="container">
+
+    <div class="page-header">
+        <h1>Company Recruiters</h1>
+        <p>View all recruiters associated with your company.</p>
+    </div>
+
+    <div class="recruiter-summary">
+        <h3>Total Recruiters</h3>
+        <span th:text="${#lists.size(recruiters)}">0</span>
+    </div>
+
+    <div class="recruiter-list">
+
+        <div th:if="${#lists.isEmpty(recruiters)}"
+             class="empty-message">
+            No recruiters found.
+        </div>
+
+        <div class="recruiter-card"
+             th:each="recruiter : ${recruiters}">
+
+            <div class="recruiter-avatar">
+                <span th:text="${#strings.substring(recruiter.name, 0, 1)}">R</span>
+            </div>
+
+            <div class="recruiter-details">
+                <h3 th:text="${recruiter.name}">Recruiter Name</h3>
+                <p th:text="${recruiter.email}">recruiter@example.com</p>
+            </div>
+
+            <div class="recruiter-role">
+                Recruiter
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="page-actions">
+        <a th:href="@{/recruiter/company}" class="back-button">
+            Back to Company Profile
+        </a>
+    </div>
+
+</div>
+
+</body>
+</html>

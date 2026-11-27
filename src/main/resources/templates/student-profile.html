@@ -1,0 +1,284 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Student Profile | CareerConnect</title>
+
+    <link rel="stylesheet" th:href="@{/css/student-profile.css}">
+</head>
+<body>
+
+<div class="profile-container">
+
+    <div class="profile-header">
+        <h1>Complete Your Profile</h1>
+        <p>Build your professional profile and improve your career opportunities.</p>
+
+        <!-- Profile Completion -->
+        <div class="profile-completion">
+
+            <div class="completion-header">
+                <h3>Profile Completion</h3>
+                <span th:text="${completion} + '%'">0%</span>
+            </div>
+
+            <div class="progress-bar">
+                <div class="progress-fill"
+                     th:style="'width:' + ${completion} + '%'">
+                </div>
+            </div>
+
+            <p>Complete your profile to improve your job opportunities.</p>
+
+        </div>
+
+        <div th:if="${param.success}" class="success-message">
+            Profile saved successfully!
+        </div>
+    </div>
+
+    <form th:action="@{/student/profile}"
+          th:object="${profile}"
+          method="post">
+
+        <!-- Personal Information -->
+        <section class="form-section">
+
+            <h2>Personal Information</h2>
+
+            <div class="form-group">
+                <label>Full Name</label>
+                <input type="text" th:value="${name}" readonly>
+            </div>
+
+            <div class="form-group">
+                <label>Phone Number</label>
+                <input type="text" th:field="*{phone}"
+                       placeholder="Enter phone number">
+                <div class="error-message"
+                     th:if="${#fields.hasErrors('phone')}"
+                     th:errors="*{phone}">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Date of Birth</label>
+                <input type="date" th:field="*{dateOfBirth}">
+            </div>
+
+            <div class="form-group">
+                <label>Gender</label>
+                <select th:field="*{gender}">
+                    <option value="">Select Gender</option>
+                    <option value="Male">Male</option>
+                    <option value="Female">Female</option>
+                    <option value="Other">Other</option>
+                    <option value="Prefer not to say">Prefer not to say</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Current Location</label>
+                <input type="text" th:field="*{location}"
+                       placeholder="Enter your city and state">
+            </div>
+
+        </section>
+
+        <!-- Academic Information -->
+        <section class="form-section">
+
+            <h2>Academic Information</h2>
+
+            <h3>10th Standard</h3>
+
+            <div class="form-group">
+                <label>School Name</label>
+                <input type="text" th:field="*{tenthSchoolName}">
+            </div>
+
+            <div class="form-group">
+                <label>Board</label>
+                <input type="text" th:field="*{tenthBoard}"
+                       placeholder="e.g. CBSE, ICSE, State Board">
+            </div>
+
+            <div class="form-group">
+                <label>Passing Year</label>
+                <input type="number" th:field="*{tenthPassingYear}">
+                <div class="error-message"
+                     th:if="${#fields.hasErrors('tenthPassingYear')}"
+                     th:errors="*{tenthPassingYear}">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Percentage (%)</label>
+                <input type="number" step="0.01"
+                       th:field="*{tenthPercentage}">
+                <div class="error-message"
+                     th:if="${#fields.hasErrors('tenthPercentage')}"
+                     th:errors="*{tenthPercentage}">
+                </div>
+            </div>
+
+            <h3>12th Standard / Diploma</h3>
+
+            <div class="form-group">
+                <label>School / Institution Name</label>
+                <input type="text" th:field="*{twelfthInstitutionName}">
+            </div>
+
+            <div class="form-group">
+                <label>Board</label>
+                <input type="text" th:field="*{twelfthBoard}"
+                       placeholder="e.g. CBSE, State Board">
+            </div>
+
+            <div class="form-group">
+                <label>Passing Year</label>
+                <input type="number" th:field="*{twelfthPassingYear}">
+                <div class="error-message"
+                     th:if="${#fields.hasErrors('twelfthPassingYear')}"
+                     th:errors="*{twelfthPassingYear}">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Percentage (%)</label>
+                <input type="number" step="0.01"
+                       th:field="*{twelfthPercentage}">
+                <div class="error-message"
+                     th:if="${#fields.hasErrors('twelfthPercentage')}"
+                     th:errors="*{twelfthPercentage}">
+                </div>
+            </div>
+
+            <h3>Graduation</h3>
+
+            <div class="form-group">
+                <label>College Name</label>
+                <input type="text" th:field="*{collegeName}">
+            </div>
+
+            <div class="form-group">
+                <label>University Name</label>
+                <input type="text" th:field="*{universityName}">
+            </div>
+
+            <div class="form-group">
+                <label>Degree</label>
+                <input type="text" th:field="*{degree}"
+                       placeholder="e.g. B.Tech, BCA, MCA">
+            </div>
+
+            <div class="form-group">
+                <label>Branch / Specialization</label>
+                <input type="text" th:field="*{branch}">
+            </div>
+
+            <div class="form-group">
+                <label>Graduation Year</label>
+                <input type="number" th:field="*{graduationYear}">
+                <div class="error-message"
+                     th:if="${#fields.hasErrors('graduationYear')}"
+                     th:errors="*{graduationYear}">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Current CGPA</label>
+                <input type="number" step="0.01"
+                       th:field="*{cgpa}">
+                <div class="error-message"
+                     th:if="${#fields.hasErrors('cgpa')}"
+                     th:errors="*{cgpa}">
+                </div>
+            </div>
+
+            <h3>Backlog Information</h3>
+
+            <div class="form-group">
+                <label>Current Backlogs</label>
+                <input type="number" min="0"
+                       th:field="*{currentBacklogs}">
+                <div class="error-message"
+                     th:if="${#fields.hasErrors('currentBacklogs')}"
+                     th:errors="*{currentBacklogs}">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Previous (Cleared) Backlogs</label>
+                <input type="number" min="0"
+                       th:field="*{previousBacklogs}">
+                <div class="error-message"
+                     th:if="${#fields.hasErrors('previousBacklogs')}"
+                     th:errors="*{previousBacklogs}">
+                </div>
+            </div>
+
+        </section>
+
+        <!-- Professional Links -->
+        <section class="form-section">
+
+            <h2>Professional Links</h2>
+
+            <div class="form-group">
+                <label>LinkedIn Profile URL</label>
+                <input type="url" th:field="*{linkedInUrl}"
+                       placeholder="https://linkedin.com/in/your-profile">
+            </div>
+
+            <div class="form-group">
+                <label>GitHub Profile URL</label>
+                <input type="url" th:field="*{githubUrl}"
+                       placeholder="https://github.com/your-username">
+            </div>
+
+            <div class="form-group">
+                <label>Portfolio Website</label>
+                <input type="url" th:field="*{portfolioUrl}"
+                       placeholder="https://yourportfolio.com">
+            </div>
+
+        </section>
+
+        <!-- Career Preferences -->
+        <section class="form-section">
+
+            <h2>Career Preferences</h2>
+
+            <div class="form-group">
+                <label>Preferred Job Role</label>
+                <input type="text" th:field="*{preferredJobRole}"
+                       placeholder="e.g. Java Developer">
+            </div>
+
+            <div class="form-group">
+                <label>Preferred Job Location</label>
+                <input type="text" th:field="*{preferredJobLocation}"
+                       placeholder="e.g. Pune, Bengaluru, Remote">
+            </div>
+
+            <div class="form-group">
+                <label>Expected Annual Salary (INR)</label>
+                <input type="number" step="0.01"
+                       th:field="*{expectedSalary}"
+                       placeholder="Enter expected annual salary">
+            </div>
+
+        </section>
+
+        <button type="submit">Save Profile</button>
+
+    </form>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,183 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Certifications | CareerConnect</title>
+
+    <link rel="stylesheet" th:href="@{/css/student-certifications.css}">
+</head>
+<body>
+
+<div class="certifications-container">
+
+    <header class="page-header">
+        <div>
+            <h1>My Certifications</h1>
+            <p>Add and manage your professional and academic certifications.</p>
+        </div>
+
+        <a th:href="@{/dashboard}" class="back-button">
+            Back to Dashboard
+        </a>
+    </header>
+
+    <!-- Success Messages -->
+    <div class="success-message" th:if="${param.success}">
+        Certification added successfully!
+    </div>
+
+    <div class="success-message" th:if="${param.updated}">
+        Certification updated successfully!
+    </div>
+
+    <div class="success-message" th:if="${param.deleted}">
+        Certification deleted successfully!
+    </div>
+
+    <!-- Add Certification Form -->
+    <section class="certification-form-section">
+
+        <h2>Add New Certification</h2>
+
+        <form th:action="@{/student/certifications}"
+              th:object="${certification}"
+              method="post">
+
+            <div class="form-group">
+                <label>Certificate Name *</label>
+
+                <input type="text"
+                       th:field="*{certificateName}"
+                       placeholder="Example: Programming in Java">
+
+                <small class="error"
+                       th:errors="*{certificateName}"></small>
+            </div>
+
+            <div class="form-group">
+                <label>Issuing Organization *</label>
+
+                <input type="text"
+                       th:field="*{issuingOrganization}"
+                       placeholder="Example: NPTEL">
+
+                <small class="error"
+                       th:errors="*{issuingOrganization}"></small>
+            </div>
+
+            <div class="form-group">
+                <label>Issue Date *</label>
+
+                <input type="date"
+                       th:field="*{issueDate}">
+
+                <small class="error"
+                       th:errors="*{issueDate}"></small>
+            </div>
+
+            <div class="form-group">
+                <label>Expiration Date</label>
+
+                <input type="date"
+                       th:field="*{expirationDate}">
+            </div>
+
+            <div class="form-group">
+                <label>Credential ID</label>
+
+                <input type="text"
+                       th:field="*{credentialId}"
+                       placeholder="Enter credential ID">
+            </div>
+
+            <div class="form-group">
+                <label>Credential URL</label>
+
+                <input type="text"
+                       th:field="*{credentialUrl}"
+                       placeholder="Enter credential verification URL">
+            </div>
+
+            <button type="submit" class="submit-button">
+                Add Certification
+            </button>
+
+        </form>
+
+    </section>
+
+    <!-- Saved Certifications -->
+    <section class="saved-certifications-section">
+
+        <h2>My Saved Certifications</h2>
+
+        <div th:if="${#lists.isEmpty(certifications)}"
+             class="empty-message">
+            You haven't added any certifications yet.
+        </div>
+
+        <div class="certification-card"
+             th:each="item : ${certifications}">
+
+            <h3 th:text="${item.certificateName}"></h3>
+
+            <p>
+                <strong>Issuing Organization:</strong>
+                <span th:text="${item.issuingOrganization}"></span>
+            </p>
+
+            <p>
+                <strong>Issue Date:</strong>
+                <span th:text="${item.issueDate}"></span>
+            </p>
+
+            <p th:if="${item.expirationDate != null}">
+                <strong>Expiration Date:</strong>
+                <span th:text="${item.expirationDate}"></span>
+            </p>
+
+            <p th:if="${item.credentialId != null
+                       and !#strings.isEmpty(item.credentialId)}">
+                <strong>Credential ID:</strong>
+                <span th:text="${item.credentialId}"></span>
+            </p>
+
+            <p th:if="${item.credentialUrl != null
+                       and !#strings.isEmpty(item.credentialUrl)}">
+                <strong>Credential URL:</strong>
+
+                <a th:href="${item.credentialUrl}"
+                   th:text="${item.credentialUrl}"
+                   target="_blank"
+                   rel="noopener noreferrer"></a>
+            </p>
+
+            <div class="certification-actions">
+
+                <a th:href="@{/student/certifications/edit/{id}(id=${item.id})}"
+                   class="edit-button">
+                    Edit
+                </a>
+
+                <form th:action="@{/student/certifications/delete/{id}(id=${item.id})}"
+                      method="post">
+
+                    <button type="submit" class="delete-button">
+                        Delete
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</div>
+
+</body>
+</html>

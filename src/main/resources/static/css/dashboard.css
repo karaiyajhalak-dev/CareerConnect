@@ -1,0 +1,79 @@
+* {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: #f1f5f9;
+            color: #1e293b;
+        }
+
+        .navbar {
+            background: white;
+            padding: 20px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .navbar h2 {
+            color: #4338ca;
+        }
+
+        .navbar a {
+            text-decoration: none;
+            color: #4338ca;
+            font-weight: 600;
+        }
+
+        .dashboard {
+            padding: 50px 6%;
+        }
+
+        .welcome-card {
+            background: linear-gradient(135deg, #4338ca, #7c3aed);
+            color: white;
+            padding: 40px;
+            border-radius: 18px;
+        }
+
+        .welcome-card h1 {
+            margin-bottom: 12px;
+        }
+
+        .welcome-card p {
+            font-size: 16px;
+        }
+
+        .section-title {
+            margin: 35px 0 20px;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .feature-card {
+            text-decoration: none;
+            color: inherit;
+            display: block;
+            background: white;
+            padding: 25px;
+            border-radius: 14px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.04);
+        }
+
+        .feature-card h3 {
+            color: #4338ca;
+            margin-bottom: 10px;
+        }
+
+        .feature-card p {
+            color: #64748b;
+            font-size: 14px;
+        }

@@ -1,0 +1,118 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Create Company | CareerConnect</title>
+
+    <link rel="stylesheet" th:href="@{/css/create-company.css}">
+</head>
+<body>
+
+<div class="form-container">
+
+    <div class="form-header">
+        <h1>Create Company Profile</h1>
+        <p>Register your company to manage recruitment activities.</p>
+    </div>
+
+    <div th:if="${error}" class="error-message" th:text="${error}"></div>
+
+    <form th:action="@{/recruiter/company/create}"
+          th:object="${company}"
+          method="post">
+
+        <div class="form-group">
+            <label for="companyName">Company Name</label>
+            <input type="text"
+                   id="companyName"
+                   th:field="*{companyName}"
+                   placeholder="Enter company name"
+                   required>
+            <small class="field-error"
+                   th:if="${#fields.hasErrors('companyName')}"
+                   th:errors="*{companyName}"></small>
+        </div>
+
+        <div class="form-group">
+            <label for="industry">Industry</label>
+            <input type="text"
+                   id="industry"
+                   th:field="*{industry}"
+                   placeholder="e.g. Information Technology">
+        </div>
+
+        <div class="form-group">
+            <label for="website">Company Website</label>
+            <input type="text"
+                   id="website"
+                   th:field="*{website}"
+                   placeholder="https://www.example.com">
+        </div>
+
+        <div class="form-group">
+            <label for="description">Company Description</label>
+            <textarea id="description"
+                      th:field="*{description}"
+                      rows="4"
+                      placeholder="Write a short description about your company"></textarea>
+        </div>
+
+        <div class="form-group">
+            <label for="location">Company Location</label>
+            <input type="text"
+                   id="location"
+                   th:field="*{location}"
+                   placeholder="Enter company location">
+        </div>
+
+        <div class="form-group">
+            <label for="companySize">Company Size</label>
+            <input type="number"
+                   id="companySize"
+                   th:field="*{companySize}"
+                   min="0"
+                   placeholder="Enter number of employees">
+            <small class="field-error"
+                   th:if="${#fields.hasErrors('companySize')}"
+                   th:errors="*{companySize}"></small>
+        </div>
+
+        <div class="form-group">
+            <label for="foundedYear">Founded Year</label>
+            <input type="number"
+                   id="foundedYear"
+                   th:field="*{foundedYear}"
+                   min="0"
+                   placeholder="e.g. 2010">
+            <small class="field-error"
+                   th:if="${#fields.hasErrors('foundedYear')}"
+                   th:errors="*{foundedYear}"></small>
+        </div>
+
+        <div class="button-group">
+            <button type="submit" class="submit-button">
+                Create Company
+            </button>
+
+            <a th:href="@{/recruiter/dashboard}" class="cancel-button">
+                Cancel
+            </a>
+        </div>
+
+    </form>
+
+    <div class="join-company-section">
+        <p>Already have an invitation code?</p>
+
+        <a th:href="@{/recruiter/company/join}">
+            Join an Existing Company
+        </a>
+    </div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,97 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Edit Company Profile | CareerConnect</title>
+
+    <link rel="stylesheet" th:href="@{/css/edit-company.css}">
+</head>
+<body>
+
+<div class="form-container">
+
+    <div class="form-header">
+        <h1>Edit Company Profile</h1>
+        <p>Update your company information.</p>
+    </div>
+
+    <div class="error-message"
+         th:if="${errorMessage}"
+         th:text="${errorMessage}">
+    </div>
+
+    <form th:action="@{/recruiter/company/edit}"
+          th:object="${company}"
+          method="post">
+
+        <div class="form-group">
+            <label>Company Name</label>
+            <input type="text"
+                   th:field="*{companyName}"
+                   placeholder="Enter company name"
+                   required>
+            <small th:errors="*{companyName}"></small>
+        </div>
+
+        <div class="form-group">
+            <label>Industry</label>
+            <input type="text"
+                   th:field="*{industry}"
+                   placeholder="e.g. Information Technology">
+        </div>
+
+        <div class="form-group">
+            <label>Website</label>
+            <input type="text"
+                   th:field="*{website}"
+                   placeholder="https://example.com">
+        </div>
+
+        <div class="form-group">
+            <label>Company Location</label>
+            <input type="text"
+                   th:field="*{location}"
+                   placeholder="Enter company location">
+        </div>
+
+        <div class="form-group">
+            <label>Company Size</label>
+            <input type="number"
+                   th:field="*{companySize}"
+                   min="0"
+                   placeholder="Number of employees">
+            <small th:errors="*{companySize}"></small>
+        </div>
+
+        <div class="form-group">
+            <label>Founded Year</label>
+            <input type="number"
+                   th:field="*{foundedYear}"
+                   min="0"
+                   placeholder="e.g. 2015">
+            <small th:errors="*{foundedYear}"></small>
+        </div>
+
+        <div class="form-group">
+            <label>Company Description</label>
+            <textarea th:field="*{description}"
+                      rows="5"
+                      placeholder="Describe your company..."></textarea>
+        </div>
+
+        <div class="button-group">
+            <button type="submit">Save Changes</button>
+
+            <a th:href="@{/recruiter/company}"
+               class="cancel-button">Cancel</a>
+        </div>
+
+    </form>
+
+</div>
+
+</body>
+</html>

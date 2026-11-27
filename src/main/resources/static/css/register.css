@@ -1,0 +1,166 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    font-family: 'Segoe UI', Arial, sans-serif;
+
+    background-image: url('/images/careerconnect-bg.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+
+    padding: 30px 6%;
+}
+
+/* Registration Card */
+
+.register-container {
+    width: 100%;
+    max-width: 400px;
+
+    background: rgba(255, 255, 255, 0.96);
+    padding: 32px;
+
+    border-radius: 20px;
+
+    box-shadow: 0 15px 45px rgba(35, 35, 100, 0.15);
+}
+
+/* Heading */
+
+.form-heading {
+    text-align: center;
+    margin-bottom: 28px;
+}
+
+.form-heading h1 {
+    font-size: 29px;
+    font-weight: 700;
+    color: #172554;
+    margin-bottom: 8px;
+}
+
+.form-heading p {
+    color: #64748b;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+/* Form Fields */
+
+.form-group {
+    margin-bottom: 17px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    color: #334155;
+    margin-bottom: 7px;
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    padding: 12px;
+
+    border: 1px solid #cbd5e1;
+    border-radius: 9px;
+
+    outline: none;
+    font-size: 14px;
+
+    background: #ffffff;
+    color: #1e293b;
+    transition: 0.2s ease;
+}
+
+/* Input Focus */
+
+.form-group input:focus,
+.form-group select:focus {
+    border-color: #5145cd;
+    box-shadow: 0 0 0 3px rgba(81, 69, 205, 0.12);
+}
+
+/* Register Button */
+
+.register-btn {
+    width: 100%;
+    padding: 13px;
+
+    border: none;
+    border-radius: 9px;
+
+    background: linear-gradient(135deg, #5145cd, #4338ca);
+
+    color: white;
+    font-size: 15px;
+    font-weight: 600;
+
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.register-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(81, 69, 205, 0.25);
+}
+
+/* Error Message */
+
+.error-message {
+    background: #fef2f2;
+    color: #dc2626;
+
+    padding: 11px;
+    border-radius: 8px;
+
+    font-size: 13px;
+    margin-bottom: 18px;
+}
+
+/* Login Link */
+
+.login-link {
+    text-align: center;
+    margin-top: 22px;
+
+    font-size: 13px;
+    color: #64748b;
+}
+
+.login-link a {
+    color: #5145cd;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.login-link a:hover {
+    text-decoration: underline;
+}
+
+/* Responsive Design */
+
+@media (max-width: 768px) {
+
+    body {
+        justify-content: center;
+        padding: 25px 15px;
+        background-position: left center;
+    }
+
+    .register-container {
+        max-width: 400px;
+    }
+}
